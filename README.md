@@ -11,6 +11,8 @@
 
 Peel makes sticker packs on your phone. There is no account, no ads and no server of its own. Pick some files, trim them if you like, and add the pack to WhatsApp with one tap.
 
+**[Download the app](https://github.com/Kaysan-arc/peel/releases/latest)** (Android 8.1 or newer), or [build it yourself](#build-it).
+
 - [What it does](#what-it-does)
 - [Themes](#themes)
 - [Sample packs](#sample-packs)
@@ -77,8 +79,8 @@ The app comes with 40 stickers in four packs: Mochi Moods, Critters, Good Vibes 
 You need JDK 17 and the Android SDK with platform 30. Android Studio brings both.
 
 ```sh
-git clone <this repository's address>
-cd <the new folder>
+git clone https://github.com/Kaysan-arc/peel.git
+cd peel
 ./gradlew assembleRelease
 ```
 
