@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WhatsApp with a plus: put this pack in there. WhatsApp alone opens it. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="24dp" android:height="24dp" android:gravity="start|bottom" android:end="7dp" android:top="5dp"><bitmap android:src="@drawable/sticker_3rdparty_wa" android:tint="?attr/accent" /></item>
+    <item android:width="15dp" android:height="15dp" android:gravity="end|top" android:drawable="@drawable/ic_plus" />
+</layer-list>

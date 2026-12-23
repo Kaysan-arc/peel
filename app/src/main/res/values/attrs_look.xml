@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What every theme decides for itself. -->
+    <attr name="ink" format="color" />
+    <attr name="inkSoft" format="color" />
+    <attr name="accent" format="color" />
+    <attr name="accentEnd" format="color" />
+    <attr name="onAccent" format="color" />
+    <attr name="cardStart" format="color" />
+    <attr name="cardEnd" format="color" />
+    <attr name="cardLine" format="color" />
+    <attr name="chosenStart" format="color" />
+    <attr name="chosenEnd" format="color" />
+    <attr name="sheet" format="color" />
+    <attr name="ground" format="color" />
+</resources>

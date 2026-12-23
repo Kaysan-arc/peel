@@ -1,0 +1,170 @@
+<!doctype html><meta charset="utf-8"><title>Peel sample stickers</title>
+<style>@font-face{font-family:Outfit;src:url(../../app/src/main/res/font/outfit_bold.ttf)}body{margin:0;background:transparent}</style>
+<canvas id="c"></canvas>
+<script>
+/* The sample packs, drawn with plain canvas code. make.py photographs them and turns them into WebP. */
+const T = Math.PI * 2, INK = '#3b2a45';
+let g; // where to draw. Every sticker is 512 wide, with 0,0 in the middle.
+const wave = (p, n = 1, o = 0) => Math.sin(T * (p * n + o));
+const fill = c => { g.fillStyle = c; g.fill(); };
+const line = (c, w) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.stroke(); };
+const oval = (x, y, a, b = a, r = 0) => { g.beginPath(); g.ellipse(x, y, a, b, r, 0, T); };
+const box = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+const poly = (...q) => { g.beginPath(); q.forEach((v, i) => i ? g.lineTo(...v) : g.moveTo(...v)); g.closePath(); };
+const down = (a, b, y0 = -180, y1 = 180) => { const s = g.createLinearGradient(0, y0, 0, y1); s.addColorStop(0, a); s.addColorStop(1, b); return s; };
+const at = (x, y, r, s, f) => { g.save(); g.translate(x, y); g.rotate(r); Array.isArray(s) ? g.scale(...s) : g.scale(s, s); f(); g.restore(); };
+const clip = f => { g.save(); g.clip(); f(); g.restore(); };
+const heart = (x, y, s, c, r = 0) => at(x, y, r, s, () => { g.beginPath(); g.moveTo(0, 46); g.bezierCurveTo(-78, -6, -46, -62, 0, -24); g.bezierCurveTo(46, -62, 78, -6, 0, 46); fill(c); });
+const star = (x, y, s, c, r = 0, inner = .46) => at(x, y, r, s, () => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * T / 10 - T / 4, d = i % 2 ? inner : 1; g.lineTo(Math.cos(a) * d * 50, Math.sin(a) * d * 50); } g.closePath(); fill(c); line(c, 14); });
+const spark = (x, y, s, c) => at(x, y, 0, s, () => { g.beginPath(); g.moveTo(0, -50); for (const [a, b] of [[50, 0], [0, 50], [-50, 0], [0, -50]]) g.quadraticCurveTo(0, 0, a, b); fill(c); });
+const drop = (x, y, s, c = '#6cc7f5') => at(x, y, 0, s, () => { g.beginPath(); g.moveTo(0, -34); g.bezierCurveTo(10, -10, 24, 0, 24, 16); g.arc(0, 16, 24, 0, Math.PI); g.bezierCurveTo(-24, 0, -10, -10, 0, -34); fill(c); oval(-8, 18, 6, 9); fill('#ffffffaa'); });
+
+function eye(kind, x, y, s, side, p) {
+  at(x, y, 0, s, () => {
+    if (kind == 'dot') { const shut = p > .86 && p < .96 ? .12 : 1; oval(0, 0, 17, 22 * shut); fill(INK); if (shut == 1) { oval(6, -8, 6); fill('#fff'); } }
+    if (kind == 'big') { oval(0, 0, 30, 34); fill(INK); oval(9, -12, 11); fill('#fff'); oval(-9, 12, 6); fill('#fff'); }
+    if (kind == 'wide') { oval(0, 0, 30); fill('#fff'); line(INK, 7); oval(0, 0, 9); fill(INK); }
+    if (kind == 'happy') { g.beginPath(); g.arc(0, 10, 21, Math.PI * 1.12, Math.PI * 1.88); line(INK, 11); }
+    if (kind == 'shut') { g.beginPath(); g.arc(0, -10, 21, Math.PI * .12, Math.PI * .88); line(INK, 11); }
+    if (kind == 'heart') heart(0, 2, .72 + .1 * wave(p, 2), '#ff4d73');
+    if (kind == 'star') star(0, 0, .62, '#ff7a3d', .2 * wave(p));
+    if (kind == 'x') { g.beginPath(); g.moveTo(-16, -16); g.lineTo(16, 16); g.moveTo(16, -16); g.lineTo(-16, 16); line(INK, 11); }
+    if (kind == 'squeeze') { g.beginPath(); g.moveTo(-15 * side, -16); g.lineTo(13 * side, 0); g.lineTo(-15 * side, 16); line(INK, 11); }
+    if (kind == 'line') { g.beginPath(); g.moveTo(-20, 0); g.lineTo(20, 0); line(INK, 11); }
+    if (kind == 'angry') { oval(0, 6, 16, 19); fill(INK); g.beginPath(); g.moveTo(24 * side, -40); g.lineTo(-24 * side, -20); line(INK, 11); }
+  });
+}
+function mouth(kind, x, y, s, p) {
+  at(x, y, 0, s, () => {
+    if (kind == 'smile') { g.beginPath(); g.arc(0, -14, 26, Math.PI * .15, Math.PI * .85); line(INK, 10); }
+    if (kind == 'frown') { g.beginPath(); g.arc(0, 26, 26, Math.PI * 1.18, Math.PI * 1.82); line(INK, 10); }
+    if (kind == 'cat') { g.beginPath(); g.arc(-15, -6, 15, 0, Math.PI * .9); g.moveTo(30, -6); g.arc(15, -6, 15, 0, Math.PI); line(INK, 9); }
+    if (kind == 'open' || kind == 'laugh') { const w = kind == 'laugh' ? 48 : 34, h = (kind == 'laugh' ? 54 : 38) * (1 + .14 * wave(p, 2)); g.beginPath(); g.moveTo(-w, -12); g.quadraticCurveTo(0, -2, w, -12); g.bezierCurveTo(w, h, -w, h, -w, -12); g.closePath(); fill(INK); clip(() => { oval(0, h * .72, w * .6, h * .42); fill('#ff7d92'); }); line(INK, 7); }
+    if (kind == 'o') { oval(0, 4, 14 + 3 * wave(p), 18 + 4 * wave(p)); fill(INK); }
+    if (kind == 'flat') { g.beginPath(); g.moveTo(-22, 0); g.lineTo(22, 0); line(INK, 10); }
+    if (kind == 'wavy') { g.beginPath(); g.moveTo(-32, 4); g.bezierCurveTo(-20, -16, -12, 18, 0, 2); g.bezierCurveTo(12, -14, 20, 18, 32, 0); line(INK, 10); }
+    if (kind == 'smirk') { g.beginPath(); g.moveTo(-22, 4); g.quadraticCurveTo(10, 14, 28, -14); line(INK, 10); }
+    if (kind == 'tongue') { g.beginPath(); g.arc(0, -14, 28, Math.PI * .1, Math.PI * .9); line(INK, 10); box(-2, 8, 26, 34 + 4 * wave(p, 2), 13); fill('#ff7d92'); }
+  });
+}
+const cheeks = (y, w, c = '#ff8fa655') => { for (const s of [-1, 1]) { oval(s * w, y, 25, 16); fill(c); } };
+function face(eyes, lips, p, y = 0, gap = 62, s = 1) { eye(Array.isArray(eyes) ? eyes[0] : eyes, -gap, y, s, -1, p); eye(Array.isArray(eyes) ? eyes[1] : eyes, gap, y, s, 1, p); mouth(lips, 0, y + 46 * s, s, p); }
+
+// ---- Mochi Moods: one soft round friend
+function mochi(p, a, b, eyes, lips, more = {}) {
+  const s = more.still ? 0 : wave(p) * .035, dx = more.shake ? wave(p, 4) * 7 : 0, dy = more.jump ? -Math.abs(wave(p, .5)) * 44 : 0;
+  more.behind && more.behind();
+  at(dx, 150 + dy, (more.tilt || 0) * wave(p), [1 + s, 1 - s], () => {
+    g.beginPath(); g.moveTo(0, -300); g.bezierCurveTo(120, -300, 178, -180, 178, -88); g.bezierCurveTo(178, -12, 118, 4, 0, 4); g.bezierCurveTo(-118, 4, -178, -12, -178, -88); g.bezierCurveTo(-178, -180, -120, -300, 0, -300); g.closePath();
+    fill(down(a, b, -300, 0));
+    clip(() => { oval(0, 40, 230, 66); fill('#0000000f'); oval(-78, -238, 52, 22, -.6); fill('#ffffff8c'); });
+    cheeks(-98, 118); face(eyes, lips, p, -142);
+    more.on && more.on();
+  });
+  more.front && more.front();
+}
+const mochis = [
+  p => mochi(p, '#fff0c9', '#ffc96b', 'happy', 'laugh', { tilt: .05, on: () => { for (const s of [-1, 1]) drop(s * 142, -128 + 12 * wave(p, 2), .72); } }),
+  p => mochi(p, '#ffe1ea', '#ff9ab8', 'heart', 'open', { front: () => { for (let i = 0; i < 3; i++) { const q = (p + i / 3) % 1; g.globalAlpha = Math.sin(q * Math.PI); heart([-170, 172, 120][i], 20 - q * 210, .5 + .12 * i, '#ff4d73', .2 * (i - 1)); g.globalAlpha = 1; } } }),
+  p => mochi(p, '#dcefff', '#8dbff5', 'shut', 'frown', { on: () => { for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { const q = (p + i / 2) % 1; g.globalAlpha = Math.min(1, (1 - q) * 3); drop(s * (62 + q * 22), -112 + q * 92, .72, '#4fa9ee'); g.globalAlpha = 1; } } }),
+  p => mochi(p, '#ffc7b0', '#f0624d', 'angry', 'wavy', { shake: 1, front: () => { for (const s of [-1, 1]) { const q = (p * 2) % 1; g.globalAlpha = 1 - q; oval(s * (150 + q * 40), -130 - q * 36, 20 + q * 14); fill('#fff3ee'); g.globalAlpha = 1; } } }),
+  p => mochi(p, '#e9e0ff', '#ab95ee', 'shut', 'o', { front: () => { g.fillStyle = '#7a63cf'; for (let i = 0; i < 3; i++) { const q = (p + i / 3) % 1; g.globalAlpha = Math.sin(q * Math.PI); g.font = `700 ${46 + q * 40}px Outfit`; g.fillText('z', 96 + q * 84 + 10 * wave(q), -112 - q * 100); } g.globalAlpha = 1; } }),
+  p => mochi(p, '#d9f7e2', '#79d3a0', ['dot', 'happy'], 'smirk', { tilt: .07, front: () => spark(166, -140, .55 + .3 * wave(p), '#ffc83d') }),
+  p => mochi(p, '#fff3b8', '#ffd23f', 'star', 'open', { jump: 1, front: () => { for (let i = 0; i < 4; i++) spark([-186, 184, -150, 160][i], [-110, -80, -196, -196][i], .42 + .24 * wave(p, 1, i / 4), ['#ff8fa6', '#6cc7f5', '#6cc7f5', '#ff8fa6'][i]); } }),
+  p => mochi(p, '#e3f4ff', '#a9d8f0', 'wide', 'o', { shake: 1, on: () => drop(136, -224 + 14 * p, .8) }),
+  p => mochi(p, '#ffe9d6', '#ffb27d', 'squeeze', 'tongue', { tilt: .08 }),
+  p => mochi(p, '#eceaf2', '#b8b3c9', 'line', 'flat', { front: () => { for (let i = 0; i < 3; i++) { oval(118 + i * 38, -156 - 9 * Math.max(0, wave(p, 1, -i * .16)), 13); fill('#7d768f'); } } }),
+  p => mochi(p, '#ffe0f3', '#f59fd6', 'happy', 'cat', { on: () => { at(0, -300, 0, 1, () => { poly([-74, 22], [-84, -58], [-38, -22], [0, -76], [38, -22], [84, -58], [74, 22]); fill('#ffc83d'); line('#ffc83d', 14); for (const [x, y, c] of [[0, -4, '#ff4d73'], [-44, 2, '#6cc7f5'], [44, 2, '#6cc7f5']]) { oval(x, y, 11); fill(c); } }); } }),
+  p => mochi(p, '#fff0d8', '#ffbe85', 'happy', 'smile', { on: () => at(168, -84, .5 + .4 * wave(p, 2), 1, () => { box(-24, -104, 48, 124, 24); fill('#ffb77a'); }) }),
+];
+
+// ---- Critters
+const ears = (f) => { for (const s of [-1, 1]) at(s, 0, 0, [s, 1], f); };
+function critter(p, o) {
+  at(0, 20 + 7 * wave(p), .035 * wave(p, 1, .25), [1 + .012 * wave(p, 2), 1 - .012 * wave(p, 2)], () => {
+    const twitch = p > .5 && p < .62 ? .1 : 0;
+    ears(() => o.ear(twitch));
+    box(-172, -136, 344, 296, 142); fill(down(o.a, o.b, -136, 160));
+    clip(() => o.mark && o.mark());
+    o.muzzle && (oval(0, 74, 84, 58), fill(o.muzzle));
+    cheeks(66, 126); eye(o.eyes || 'dot', -74, 6, 1.15, -1, p); eye(o.eyes || 'dot', 74, 6, 1.15, 1, p);
+    if (o.nose) { oval(0, 48, o.big ? 34 : 20, o.big ? 42 : 14); fill(o.nose); }
+    o.mouth !== 0 && mouth(o.mouth || 'cat', 0, o.low || 82, .95, p);
+    o.on && o.on(p);
+  });
+}
+const pointy = (c, inner, x = 0) => t => at(112 + x, -104, .3 + t, 1, () => { poly([-54, 22], [6, -106], [58, 22]); fill(c); line(c, 22); poly([-26, 12], [5, -62], [32, 12]); fill(inner); line(inner, 12); });
+const round = (c, inner, r = 56, x = 128, y = -112) => t => { oval(x, y - t * 40, r); fill(c); oval(x, y - t * 40, r * .56); fill(inner); };
+const whiskers = c => { for (const s of [-1, 1]) for (const d of [-1, 1]) { g.beginPath(); g.moveTo(s * 118, 74 + d * 12); g.lineTo(s * 188, 68 + d * 24); line(c, 7); } };
+const critters = [
+  p => critter(p, { a: '#ffc27a', b: '#f79a45', ear: pointy('#f7a552', '#ffd9c2'), muzzle: '#fff1df', nose: '#e8697f', mark: () => { for (const x of [-44, 0, 44]) { box(x - 11, -150, 22, x ? 66 : 84, 11); fill('#e07f2c'); } }, on: () => whiskers('#fff') }),
+  p => critter(p, { a: '#f6dfc0', b: '#e6bd8b', muzzle: '#fff6e8', nose: INK, mouth: 'tongue', low: 86, mark: () => { oval(-84, 0, 70, 86, .2); fill('#b9824f'); }, ear: t => at(150, -92, -.32 + t, 1, () => { box(-40, -26, 80, 156, 40); fill('#a06c3d'); }) }),
+  p => critter(p, { a: '#ffffff', b: '#e6e2f2', nose: '#ff8fa6', ear: t => at(74, -110, .14 + t * 1.6, 1, () => { oval(0, -58, 42, 100); fill('#f1eef8'); oval(0, -52, 20, 68); fill('#ffb9c8'); }) }),
+  p => critter(p, { a: '#c08a5e', b: '#99653e', muzzle: '#f0d6b4', nose: INK, mouth: 'smile', low: 88, ear: round('#a8744a', '#e8bd93') }),
+  p => critter(p, { a: '#ffffff', b: '#eceaf2', eyes: 'none', nose: INK, mouth: 'smile', low: 88, ear: round('#4b4358', '#4b4358', 58), mark: () => { for (const s of [-1, 1]) { oval(s * 76, 10, 52, 60, s * .5); fill('#4b4358'); } }, on: q => { for (const s of [-1, 1]) if (!(q > .86 && q < .96)) { oval(s * 70, 4, 23, 25); fill('#fff'); oval(s * 69, 6, 14, 16); fill(INK); oval(s * 69 + 5, 0, 5); fill('#fff'); } } }),
+  p => critter(p, { a: '#ff9d5c', b: '#ee7134', nose: INK, mouth: 'smirk', low: 86, ear: pointy('#f47d3e', '#5a3340', 6), mark: () => { for (const s of [-1, 1]) { oval(s * 112, 124, 116, 98, s * -.5); fill('#fff4e8'); } } }),
+  p => critter(p, { a: '#a6df7d', b: '#6fbf5d', mouth: 'open', low: 66, eyes: 'none', ear: () => { oval(84, -122, 60); fill('#93d36f'); }, on: q => { for (const s of [-1, 1]) at(s * 84, -122, 0, 1, () => { oval(0, 0, 40); fill('#fff'); if (q > .86 && q < .96) { oval(0, 0, 42); fill('#7fc866'); } else { oval(0, 3, 23); fill(INK); oval(7, -6, 8); fill('#fff'); } }); } }),
+  p => critter(p, { a: '#4d5f86', b: '#34436a', ear: () => {}, mouth: 0, mark: () => { for (const s of [-1, 1]) { oval(s * 66, 34, 92, 100); fill('#ffffff'); } oval(0, 118, 134, 74); fill('#fff'); }, on: q => { poly([-32, 50], [32, 50], [0, 84 + 6 * wave(q, 2)]); fill('#ffab3d'); line('#ffab3d', 14); } }),
+  p => critter(p, { a: '#fff09a', b: '#ffd147', ear: () => {}, mouth: 0, on: q => { for (const x of [-1, 0, 1]) at(0, -132, x * .5 + .1 * wave(q, 2), 1, () => { oval(0, -30, 13, 34); fill('#ffc12e'); }); poly([-30, 46], [30, 46], [0, 78 + 8 * wave(q, 2)]); fill('#ff8f3d'); line('#ff8f3d', 14); } }),
+  p => critter(p, { a: '#c9cfdd', b: '#9aa3b8', nose: '#4b4358', big: 1, mouth: 'smile', low: 112, ear: t => { oval(154, -72 - t * 40, 76, 72); fill('#a9b1c4'); oval(154, -66 - t * 40, 46, 42); fill('#ffd3dc'); } }),
+];
+
+// ---- Good Vibes: words and little things
+function word(t, p, a, b, size, deco, tilt = -.08) {
+  at(0, 0, tilt + .03 * wave(p), 1 + .035 * wave(p), () => {
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const rows = t.split('\n'); g.font = `700 ${size}px Outfit`;
+    rows.forEach((r, i) => { const y = (i - (rows.length - 1) / 2) * size * .88 + size * .34; g.lineJoin = 'round'; g.lineWidth = size * .2; g.strokeStyle = b; g.strokeText(r, 0, y + size * .05); g.fillStyle = b; g.fillText(r, 0, y + size * .05); g.fillStyle = down('#ffffff', a, y - size * .9, y + size * .1); g.fillText(r, 0, y); });
+  });
+  deco && deco(); g.textAlign = 'left';
+}
+const vibes = [
+  p => { const s = 1 + .09 * Math.max(0, wave(p, 2)); heart(0, 24, 3.3 * s, down('#ff8aa5', '#f0315f', -60, 60)); at(-86, -46, -.7, s, () => { oval(0, 0, 38, 17); fill('#ffffff99'); }); },
+  p => word('LOL', p, '#ffe27a', '#f0562f', 200, null, .08 * wave(p)),
+  p => word('thank\nyou', p, '#ffd0e4', '#c23a83', 150, () => { heart(172, -150, .8 + .12 * wave(p, 2), '#ff4d73', .25); heart(-176, 140, .55, '#ff8fa6', -.3); }),
+  p => at(0, 8, 0, 1, () => { for (let i = 0; i < 3; i++) { const x = -56 + i * 52; g.beginPath(); for (let k = 0; k <= 12; k++) { const y = -96 - k * 8; g.lineTo(x + 13 * wave(p, 1, k / 9 + i * .3), y); } line('#d9c7e8', 15); } g.beginPath(); g.arc(120, 24, 48, -1.4, 1.5); line('#ee7a5a', 28); box(-140, -76, 260, 224, 62); fill(down('#ff9d7a', '#e9604f', -76, 150)); oval(-10, -72, 118, 24); fill('#6d4033'); cheeks(66, 92); at(-10, 0, 0, 1, () => face('happy', 'smile', p, 26, 48)); }),
+  p => word('yay!', p, '#fff3a8', '#2f8f83', 190, () => { for (let i = 0; i < 10; i++) { const q = (p + i / 10) % 1; g.globalAlpha = Math.sin(q * Math.PI); at(-190 + (i * 97) % 380, -190 + q * 360, q * 6 + i, 1, () => { box(-10, -6, 20, 12, 3); fill(['#ff6f91', '#ffc83d', '#6cc7f5', '#9b7bf0'][i % 4]); }); g.globalAlpha = 1; } }),
+  p => at(-10 + 5 * wave(p, 3), 16, .72, 1, () => { const f = 1 + .22 * wave(p, 3); poly([-34, 118], [34, 118], [0, 118 + 88 * f]); fill('#ffb13d'); line('#ffb13d', 18); poly([-16, 122], [16, 122], [0, 122 + 46 * f]); fill('#fff0a8'); for (const s of [-1, 1]) { poly([s * 56, 34], [s * 122, 122], [s * 52, 106]); fill('#f0496b'); line('#f0496b', 14); } g.beginPath(); g.moveTo(0, -206); g.bezierCurveTo(104, -112, 88, 40, 52, 120); g.lineTo(-52, 120); g.bezierCurveTo(-88, 40, -104, -112, 0, -206); fill(down('#ffffff', '#d8dcf2', -200, 120)); clip(() => { g.fillStyle = '#f0496b'; g.fillRect(-120, -220, 240, 90); }); oval(0, -52, 36); fill('#5fb9ee'); line('#8d95bd', 12); }),
+  p => word('good\nmorning', p, '#ffe9a0', '#e07a2f', 116, () => at(0, -168, 0, .8, () => { for (let i = 0; i < 7; i++) at(0, 0, -T / 4 + (i - 3) * .46 + .06 * wave(p), 1, () => { box(66, -8, 34 + 7 * wave(p, 1, i / 7), 16, 8); fill('#ffc83d'); }); g.beginPath(); g.arc(0, 0, 52, Math.PI, 0); g.closePath(); fill('#ffb42e'); })),
+  p => { for (let i = 0; i < 6; i++) spark(Math.cos(i * T / 6) * 196, Math.sin(i * T / 6) * 186, .32 + .22 * wave(p, 1, i / 6), '#ffdf80'); at(0, 0, .1 * wave(p), 1, () => { star(0, 8, 2.9, down('#ffe88a', '#ffb52e', -60, 60), 0, .56); cheeks(30, 82); face('happy', 'open', p, -8, 44, .95); }); },
+  p => word('OK!', p, '#d4fbe4', '#1e9a6b', 216),
+  p => at(0, 0, -.06 + .05 * wave(p), 1, () => { box(-186, -150, 372, 236, 70); fill(down('#8f7bf5', '#6448d8', -150, 90)); poly([-96, 60], [-10, 70], [-104, 152]); fill('#6448d8'); line('#6448d8', 14); for (let i = 0; i < 3; i++) { oval(-84 + i * 84, -32 - 20 * Math.max(0, wave(p, 1, -i * .14)), 27); fill('#fff'); } }),
+];
+
+// ---- Snack Time: these stand still
+const snack = (f, y = 6) => () => { f(); cheeks(y + 42, 84); face('dot', 'smile', 0, y, 48, .95); };
+const snacks = [
+  snack(() => { g.beginPath(); g.moveTo(0, 196); g.quadraticCurveTo(-32, 190, -60, 128); g.lineTo(-172, -88); g.quadraticCurveTo(0, -164, 172, -88); g.lineTo(60, 128); g.quadraticCurveTo(32, 190, 0, 196); fill(down('#ffe28a', '#ffc04a')); g.beginPath(); g.moveTo(-172, -96); g.quadraticCurveTo(0, -176, 172, -96); line('#d98a45', 56); for (const [x, y, r] of [[-86, -62, 32], [90, -58, 30], [2, 118, 26]]) { oval(x, y, r); fill('#e9573f'); oval(x - 8, y - 8, r * .3); fill('#ff8d73'); } }, -8),
+  snack(() => { box(-160, 82, 320, 82, 40); fill('#e39a4b'); box(-180, 44, 360, 52, 26); fill('#8a4b32'); g.beginPath(); g.moveTo(-190, 26); for (let i = 0; i < 6; i++) g.quadraticCurveTo(-158 + i * 63, 74, -126 + i * 63, 26); line('#7fc866', 30); g.beginPath(); g.moveTo(-172, 20); g.bezierCurveTo(-172, -196, 172, -196, 172, 20); g.closePath(); fill(down('#ffc27a', '#ee9a48', -150, 20)); for (const [x, y] of [[-92, -92], [-32, -124], [36, -122], [94, -88]]) { oval(x, y, 13, 8, .5); fill('#fff1d6'); } }, -44),
+  snack(() => { oval(0, 0, 184); fill('#e9b06d'); g.beginPath(); for (let i = 0; i <= 60; i++) { const a = i * T / 60, r = 168 + 9 * Math.sin(a * 9); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } fill(down('#ffb3d4', '#f77fb4')); for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 122 + (i % 3) * 16; at(Math.cos(a) * r, Math.sin(a) * r, i * 1.3, 1, () => { box(-14, -5, 28, 10, 5); fill(['#fff', '#ffd23f', '#6cc7f5', '#9b7bf0'][i % 4]); }); } }, -14),
+  snack(() => { poly([-92, 30], [92, 30], [0, 206]); fill('#eeb165'); line('#eeb165', 18); clip(() => { for (let i = -5; i < 6; i++) for (const s of [-1, 1]) { g.beginPath(); g.moveTo(i * 44 - 120 * s, 20); g.lineTo(i * 44 + 120 * s, 210); line('#d18f42', 7); } }); oval(0, -62, 142, 130); fill(down('#ffd8e6', '#ff9fc0', -190, 60)); g.beginPath(); g.moveTo(-134, 32); for (let i = 0; i < 5; i++) g.quadraticCurveTo(-107 + i * 54, 78, -80 + i * 54, 32); line('#ff9fc0', 30); oval(24, -196, 26); fill('#e93c55'); }, -76),
+  snack(() => { box(-104, -70, 208, 268, 40); fill(down('#f3d6b0', '#c98f5e', -70, 190)); clip(() => { for (const [x, y] of [[-66, 168], [-24, 150], [18, 170], [62, 152], [-46, 122], [44, 118]]) { oval(x, y, 19); fill('#5a3340'); } }); box(-126, -104, 252, 48, 24); fill('#ffffff'); g.save(); g.rotate(.12); box(-22, -212, 28, 120, 10); fill('#ff6f91'); g.restore(); }, 6),
+  snack(() => { box(-166, -46, 332, 214, 80); fill('#fdfdff'); box(-166, 98, 332, 40, 0); fill('#3a4560'); g.beginPath(); g.moveTo(-186, -40); g.bezierCurveTo(-120, -156, 120, -156, 186, -40); g.quadraticCurveTo(0, 26, -186, -40); fill(down('#ff9a7a', '#f26a4e', -140, 0)); for (const x of [-92, -24, 44, 108]) { g.beginPath(); g.moveTo(x - 26, -56); g.lineTo(x, -112); line('#ffd2c0', 14); } }, 14),
+  snack(() => { g.beginPath(); g.moveTo(0, 190); g.bezierCurveTo(-150, 110, -200, -40, -140, -104); g.bezierCurveTo(-90, -146, -30, -120, 0, -116); g.bezierCurveTo(30, -120, 90, -146, 140, -104); g.bezierCurveTo(200, -40, 150, 110, 0, 190); fill(down('#ff7186', '#e52f50')); for (const [x, y] of [[-112, -40], [112, -40], [-70, 104], [70, 104], [0, 142], [-122, 32], [122, 32], [0, -70]]) { oval(x, y, 7, 11); fill('#ffe08a'); } for (let i = 0; i < 5; i++) at(0, -118, (i - 2) * .72, 1, () => { oval(0, -38, 23, 52); fill('#5cb860'); }); }, -8),
+  snack(() => { g.beginPath(); g.moveTo(-190, 90); g.bezierCurveTo(-190, -190, 190, -190, 190, 90); g.closePath(); for (const [i, c] of ['#7fc866', '#e9573f', '#ffe08a', '#7fc866', '#e9573f'].entries()) { oval(-140 + i * 70, -72 - (2 - Math.abs(i - 2)) * 26, 46); fill(c); } g.beginPath(); g.moveTo(-186, 118); g.bezierCurveTo(-176, -132, 176, -132, 186, 118); g.quadraticCurveTo(0, 146, -186, 118); fill(down('#ffd884', '#f2ad48', -90, 120)); }, 22),
+];
+
+const packs = { moods: [mochis, 20], critters: [critters, 20], vibes: [vibes, 20], snacks: [snacks, 1] };
+/** Draws one sticker, its moments five to a row, or with ?all=1 a small overview of everything. */
+function sticker(out, draw, moment, x, y, size) {
+  const big = document.createElement('canvas'), edge = document.createElement('canvas'), s = size / 512 * .97;
+  big.width = big.height = edge.width = edge.height = size;
+  g = big.getContext('2d'); g.setTransform(s, 0, 0, s, size / 2, size / 2); draw(moment);
+  const e = edge.getContext('2d');
+  for (let i = 0; i < 40; i++) e.drawImage(big, Math.cos(i * T / 40) * 11 * s, Math.sin(i * T / 40) * 11 * s); // the white edge
+  e.globalCompositeOperation = 'source-in'; e.fillStyle = '#fff'; e.fillRect(0, 0, size, size);
+  e.globalCompositeOperation = 'source-over'; e.drawImage(big, 0, 0);
+  out.drawImage(edge, x, y);
+}
+document.fonts.load('700 100px Outfit').then(() => {
+  const ask = new URLSearchParams(location.search), c = document.getElementById('c'), out = c.getContext('2d');
+  if (ask.get('all')) {
+    c.width = 12 * 165; c.height = 7 * 165; out.fillStyle = '#2b5f63'; out.fillRect(0, 0, c.width, c.height);
+    let row = 0;
+    for (const [all, frames] of Object.values(packs)) for (const f of frames > 1 ? [0, 7] : [0]) { all.forEach((d, i) => sticker(out, d, f / 20, i * 165, row * 165, 160)); row++; }
+  } else {
+    const [all, frames] = packs[ask.get('pack')], columns = Math.min(5, frames);
+    c.width = columns * 512; c.height = Math.ceil(frames / columns) * 512;
+    for (let f = 0; f < frames; f++) sticker(out, all[+ask.get('n')], f / frames, f % 5 * 512, Math.floor(f / 5) * 512, 512);
+  }
+});
+</script>

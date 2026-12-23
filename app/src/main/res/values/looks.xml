@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Laid over the app's theme, so every screen can wear any of them. -->
+    <style name="Look.Bloom" parent="">
+        <item name="ink">#EDE6EE</item>
+        <item name="inkSoft">#B79AB4</item>
+        <item name="accent">#E2B6D6</item>
+        <item name="accentEnd">#9A5C86</item>
+        <item name="onAccent">#1A1026</item>
+        <item name="cardStart">#8C4C2C49</item>
+        <item name="cardEnd">#663A2140</item>
+        <item name="cardLine">#38F0DCEB</item>
+        <item name="chosenStart">#CC78476E</item>
+        <item name="chosenEnd">#CC60395C</item>
+        <item name="sheet">#311C37</item>
+        <item name="ground">#140B1B</item>
+        <item name="colorPrimary">#E2B6D6</item>
+        <item name="colorPrimaryDark">#140B1B</item>
+        <item name="colorAccent">#E2B6D6</item>
+        <item name="colorSecondary">#E2B6D6</item>
+        <item name="colorOnPrimary">#1A1026</item>
+        <item name="colorOnSecondary">#1A1026</item>
+        <item name="colorSurface">#311C37</item>
+        <item name="colorOnSurface">#EDE6EE</item>
+        <item name="colorControlNormal">#E2B6D6</item>
+        <item name="colorControlActivated">#E2B6D6</item>
+        <item name="android:textColorPrimary">#EDE6EE</item>
+        <item name="android:textColorSecondary">#B79AB4</item>
+        <item name="android:windowBackground">#140B1B</item>
+        <item name="android:colorBackground">#311C37</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Look.Dune" parent="">
+        <item name="ink">#37342A</item>
+        <item name="inkSoft">#67604F</item>
+        <item name="accent">#55563F</item>
+        <item name="accentEnd">#8A7A5C</item>
+        <item name="onAccent">#F4EFE6</item>
+        <item name="cardStart">#B3FBF0E0</item>
+        <item name="cardEnd">#80EFD9C2</item>
+        <item name="cardLine">#66FFFAF0</item>
+        <item name="chosenStart">#E6D8BC9E</item>
+        <item name="chosenEnd">#E6C9A78E</item>
+        <item name="sheet">#EBD6BF</item>
+        <item name="ground">#D3B496</item>
+        <item name="colorPrimary">#55563F</item>
+        <item name="colorPrimaryDark">#D3B496</item>
+        <item name="colorAccent">#55563F</item>
+        <item name="colorSecondary">#55563F</item>
+        <item name="colorOnPrimary">#F4EFE6</item>
+        <item name="colorOnSecondary">#F4EFE6</item>
+        <item name="colorSurface">#EBD6BF</item>
+        <item name="colorOnSurface">#37342A</item>
+        <item name="colorControlNormal">#55563F</item>
+        <item name="colorControlActivated">#55563F</item>
+        <item name="android:textColorPrimary">#37342A</item>
+        <item name="android:textColorSecondary">#67604F</item>
+        <item name="android:windowBackground">#D3B496</item>
+        <item name="android:colorBackground">#EBD6BF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Look.Lagoon" parent="">
+        <item name="ink">#E9F3F0</item>
+        <item name="inkSoft">#8FBDB8</item>
+        <item name="accent">#A6D6C9</item>
+        <item name="accentEnd">#4CA7A1</item>
+        <item name="onAccent">#0D2B36</item>
+        <item name="cardStart">#8C3E8489</item>
+        <item name="cardEnd">#6623606A</item>
+        <item name="cardLine">#38EFE2F2</item>
+        <item name="chosenStart">#CC3E8E8E</item>
+        <item name="chosenEnd">#CC337C80</item>
+        <item name="sheet">#1C525C</item>
+        <item name="ground">#0B2731</item>
+        <item name="colorPrimary">#A6D6C9</item>
+        <item name="colorPrimaryDark">#0B2731</item>
+        <item name="colorAccent">#A6D6C9</item>
+        <item name="colorSecondary">#A6D6C9</item>
+        <item name="colorOnPrimary">#0D2B36</item>
+        <item name="colorOnSecondary">#0D2B36</item>
+        <item name="colorSurface">#1C525C</item>
+        <item name="colorOnSurface">#E9F3F0</item>
+        <item name="colorControlNormal">#A6D6C9</item>
+        <item name="colorControlActivated">#A6D6C9</item>
+        <item name="android:textColorPrimary">#E9F3F0</item>
+        <item name="android:textColorSecondary">#8FBDB8</item>
+        <item name="android:windowBackground">#0B2731</item>
+        <item name="android:colorBackground">#1C525C</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Look.Crimson" parent="">
+        <item name="ink">#F0E1E3</item>
+        <item name="inkSoft">#C1909A</item>
+        <item name="accent">#EBA0AB</item>
+        <item name="accentEnd">#9E3F57</item>
+        <item name="onAccent">#2B0A12</item>
+        <item name="cardStart">#8C722032</item>
+        <item name="cardEnd">#664A1220</item>
+        <item name="cardLine">#38F3D9D6</item>
+        <item name="chosenStart">#CC812F44</item>
+        <item name="chosenEnd">#CC6C2436</item>
+        <item name="sheet">#3B0E1A</item>
+        <item name="ground">#18050B</item>
+        <item name="colorPrimary">#EBA0AB</item>
+        <item name="colorPrimaryDark">#18050B</item>
+        <item name="colorAccent">#EBA0AB</item>
+        <item name="colorSecondary">#EBA0AB</item>
+        <item name="colorOnPrimary">#2B0A12</item>
+        <item name="colorOnSecondary">#2B0A12</item>
+        <item name="colorSurface">#3B0E1A</item>
+        <item name="colorOnSurface">#F0E1E3</item>
+        <item name="colorControlNormal">#EBA0AB</item>
+        <item name="colorControlActivated">#EBA0AB</item>
+        <item name="android:textColorPrimary">#F0E1E3</item>
+        <item name="android:textColorSecondary">#C1909A</item>
+        <item name="android:windowBackground">#18050B</item>
+        <item name="android:colorBackground">#3B0E1A</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Look.Jade" parent="">
+        <item name="ink">#ECF3E9</item>
+        <item name="inkSoft">#93B8A8</item>
+        <item name="accent">#B6D8C7</item>
+        <item name="accentEnd">#71A897</item>
+        <item name="onAccent">#12231D</item>
+        <item name="cardStart">#8C437969</item>
+        <item name="cardEnd">#6629574A</item>
+        <item name="cardLine">#38F0F6E0</item>
+        <item name="chosenStart">#CC588C7C</item>
+        <item name="chosenEnd">#CC467769</item>
+        <item name="sheet">#21473C</item>
+        <item name="ground">#0F211A</item>
+        <item name="colorPrimary">#B6D8C7</item>
+        <item name="colorPrimaryDark">#0F211A</item>
+        <item name="colorAccent">#B6D8C7</item>
+        <item name="colorSecondary">#B6D8C7</item>
+        <item name="colorOnPrimary">#12231D</item>
+        <item name="colorOnSecondary">#12231D</item>
+        <item name="colorSurface">#21473C</item>
+        <item name="colorOnSurface">#ECF3E9</item>
+        <item name="colorControlNormal">#B6D8C7</item>
+        <item name="colorControlActivated">#B6D8C7</item>
+        <item name="android:textColorPrimary">#ECF3E9</item>
+        <item name="android:textColorSecondary">#93B8A8</item>
+        <item name="android:windowBackground">#0F211A</item>
+        <item name="android:colorBackground">#21473C</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Look.Velvet" parent="">
+        <item name="ink">#EAE1F2</item>
+        <item name="inkSoft">#A890B8</item>
+        <item name="accent">#CBB2E8</item>
+        <item name="accentEnd">#7E559A</item>
+        <item name="onAccent">#1A1331</item>
+        <item name="cardStart">#8C3A2257</item>
+        <item name="cardEnd">#662B1B4A</item>
+        <item name="cardLine">#38E9DDF5</item>
+        <item name="chosenStart">#CC61417E</item>
+        <item name="chosenEnd">#CC4C326A</item>
+        <item name="sheet">#241844</item>
+        <item name="ground">#110C26</item>
+        <item name="colorPrimary">#CBB2E8</item>
+        <item name="colorPrimaryDark">#110C26</item>
+        <item name="colorAccent">#CBB2E8</item>
+        <item name="colorSecondary">#CBB2E8</item>
+        <item name="colorOnPrimary">#1A1331</item>
+        <item name="colorOnSecondary">#1A1331</item>
+        <item name="colorSurface">#241844</item>
+        <item name="colorOnSurface">#EAE1F2</item>
+        <item name="colorControlNormal">#CBB2E8</item>
+        <item name="colorControlActivated">#CBB2E8</item>
+        <item name="android:textColorPrimary">#EAE1F2</item>
+        <item name="android:textColorSecondary">#A890B8</item>
+        <item name="android:windowBackground">#110C26</item>
+        <item name="android:colorBackground">#241844</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Look.Amber" parent="">
+        <item name="ink">#FFF3E0</item>
+        <item name="inkSoft">#CFA878</item>
+        <item name="accent">#F0C283</item>
+        <item name="accentEnd">#C27A30</item>
+        <item name="onAccent">#3A200F</item>
+        <item name="cardStart">#8CC2843E</item>
+        <item name="cardEnd">#667E4A1E</item>
+        <item name="cardLine">#38FFF0C8</item>
+        <item name="chosenStart">#CCAA692A</item>
+        <item name="chosenEnd">#CC995D25</item>
+        <item name="sheet">#643A16</item>
+        <item name="ground">#251408</item>
+        <item name="colorPrimary">#F0C283</item>
+        <item name="colorPrimaryDark">#251408</item>
+        <item name="colorAccent">#F0C283</item>
+        <item name="colorSecondary">#F0C283</item>
+        <item name="colorOnPrimary">#3A200F</item>
+        <item name="colorOnSecondary">#3A200F</item>
+        <item name="colorSurface">#643A16</item>
+        <item name="colorOnSurface">#FFF3E0</item>
+        <item name="colorControlNormal">#F0C283</item>
+        <item name="colorControlActivated">#F0C283</item>
+        <item name="android:textColorPrimary">#FFF3E0</item>
+        <item name="android:textColorSecondary">#CFA878</item>
+        <item name="android:windowBackground">#251408</item>
+        <item name="android:colorBackground">#643A16</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Look.Midnight" parent="">
+        <item name="ink">#F3E6EC</item>
+        <item name="inkSoft">#B293A6</item>
+        <item name="accent">#E7AFC8</item>
+        <item name="accentEnd">#8F5A80</item>
+        <item name="onAccent">#170F1E</item>
+        <item name="cardStart">#8C563758</item>
+        <item name="cardEnd">#663A2440</item>
+        <item name="cardLine">#38F8E9EC</item>
+        <item name="chosenStart">#CC71476A</item>
+        <item name="chosenEnd">#CC5C3A5A</item>
+        <item name="sheet">#2D1D35</item>
+        <item name="ground">#0E0D18</item>
+        <item name="colorPrimary">#E7AFC8</item>
+        <item name="colorPrimaryDark">#0E0D18</item>
+        <item name="colorAccent">#E7AFC8</item>
+        <item name="colorSecondary">#E7AFC8</item>
+        <item name="colorOnPrimary">#170F1E</item>
+        <item name="colorOnSecondary">#170F1E</item>
+        <item name="colorSurface">#2D1D35</item>
+        <item name="colorOnSurface">#F3E6EC</item>
+        <item name="colorControlNormal">#E7AFC8</item>
+        <item name="colorControlActivated">#E7AFC8</item>
+        <item name="android:textColorPrimary">#F3E6EC</item>
+        <item name="android:textColorSecondary">#B293A6</item>
+        <item name="android:windowBackground">#0E0D18</item>
+        <item name="android:colorBackground">#2D1D35</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Look.Koi" parent="">
+        <item name="ink">#F3F6EC</item>
+        <item name="inkSoft">#9CC7B8</item>
+        <item name="accent">#FFB48F</item>
+        <item name="accentEnd">#E8703F</item>
+        <item name="onAccent">#14302F</item>
+        <item name="cardStart">#8C2C8272</item>
+        <item name="cardEnd">#661A5A54</item>
+        <item name="cardLine">#38DDF6EC</item>
+        <item name="chosenStart">#CC2F8A78</item>
+        <item name="chosenEnd">#CC256F66</item>
+        <item name="sheet">#1B5752</item>
+        <item name="ground">#0B2B30</item>
+        <item name="colorPrimary">#FFB48F</item>
+        <item name="colorPrimaryDark">#0B2B30</item>
+        <item name="colorAccent">#FFB48F</item>
+        <item name="colorSecondary">#FFB48F</item>
+        <item name="colorOnPrimary">#14302F</item>
+        <item name="colorOnSecondary">#14302F</item>
+        <item name="colorSurface">#1B5752</item>
+        <item name="colorOnSurface">#F3F6EC</item>
+        <item name="colorControlNormal">#FFB48F</item>
+        <item name="colorControlActivated">#FFB48F</item>
+        <item name="android:textColorPrimary">#F3F6EC</item>
+        <item name="android:textColorSecondary">#9CC7B8</item>
+        <item name="android:windowBackground">#0B2B30</item>
+        <item name="android:colorBackground">#1B5752</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Look.Lantern" parent="">
+        <item name="ink">#FFF0E0</item>
+        <item name="inkSoft">#CBA0B4</item>
+        <item name="accent">#FFC98A</item>
+        <item name="accentEnd">#DE7F4E</item>
+        <item name="onAccent">#2A1730</item>
+        <item name="cardStart">#8C6E3C66</item>
+        <item name="cardEnd">#66452A5A</item>
+        <item name="cardLine">#38FFE0B8</item>
+        <item name="chosenStart">#CC87496E</item>
+        <item name="chosenEnd">#CC63385F</item>
+        <item name="sheet">#33214F</item>
+        <item name="ground">#100E28</item>
+        <item name="colorPrimary">#FFC98A</item>
+        <item name="colorPrimaryDark">#100E28</item>
+        <item name="colorAccent">#FFC98A</item>
+        <item name="colorSecondary">#FFC98A</item>
+        <item name="colorOnPrimary">#2A1730</item>
+        <item name="colorOnSecondary">#2A1730</item>
+        <item name="colorSurface">#33214F</item>
+        <item name="colorOnSurface">#FFF0E0</item>
+        <item name="colorControlNormal">#FFC98A</item>
+        <item name="colorControlActivated">#FFC98A</item>
+        <item name="android:textColorPrimary">#FFF0E0</item>
+        <item name="android:textColorSecondary">#CBA0B4</item>
+        <item name="android:windowBackground">#100E28</item>
+        <item name="android:colorBackground">#33214F</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Look.Planet" parent="">
+        <item name="ink">#FFF0E8</item>
+        <item name="inkSoft">#C6A2CE</item>
+        <item name="accent">#FFBFA6</item>
+        <item name="accentEnd">#C06A9E</item>
+        <item name="onAccent">#2A1440</item>
+        <item name="cardStart">#8C6B3A80</item>
+        <item name="cardEnd">#6648265F</item>
+        <item name="cardLine">#38FFE0D8</item>
+        <item name="chosenStart">#CC844A92</item>
+        <item name="chosenEnd">#CC5F347A</item>
+        <item name="sheet">#371E58</item>
+        <item name="ground">#150C2E</item>
+        <item name="colorPrimary">#FFBFA6</item>
+        <item name="colorPrimaryDark">#150C2E</item>
+        <item name="colorAccent">#FFBFA6</item>
+        <item name="colorSecondary">#FFBFA6</item>
+        <item name="colorOnPrimary">#2A1440</item>
+        <item name="colorOnSecondary">#2A1440</item>
+        <item name="colorSurface">#371E58</item>
+        <item name="colorOnSurface">#FFF0E8</item>
+        <item name="colorControlNormal">#FFBFA6</item>
+        <item name="colorControlActivated">#FFBFA6</item>
+        <item name="android:textColorPrimary">#FFF0E8</item>
+        <item name="android:textColorSecondary">#C6A2CE</item>
+        <item name="android:windowBackground">#150C2E</item>
+        <item name="android:colorBackground">#371E58</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Look.Neon" parent="">
+        <item name="ink">#F4EEFF</item>
+        <item name="inkSoft">#A8A0D4</item>
+        <item name="accent">#7DE8F0</item>
+        <item name="accentEnd">#F0609F</item>
+        <item name="onAccent">#12102E</item>
+        <item name="cardStart">#8C4C2E78</item>
+        <item name="cardEnd">#662E1E5A</item>
+        <item name="cardLine">#38FFD0F0</item>
+        <item name="chosenStart">#CC63398E</item>
+        <item name="chosenEnd">#CC452A72</item>
+        <item name="sheet">#231A4A</item>
+        <item name="ground">#0B0A1E</item>
+        <item name="colorPrimary">#7DE8F0</item>
+        <item name="colorPrimaryDark">#0B0A1E</item>
+        <item name="colorAccent">#7DE8F0</item>
+        <item name="colorSecondary">#7DE8F0</item>
+        <item name="colorOnPrimary">#12102E</item>
+        <item name="colorOnSecondary">#12102E</item>
+        <item name="colorSurface">#231A4A</item>
+        <item name="colorOnSurface">#F4EEFF</item>
+        <item name="colorControlNormal">#7DE8F0</item>
+        <item name="colorControlActivated">#7DE8F0</item>
+        <item name="android:textColorPrimary">#F4EEFF</item>
+        <item name="android:textColorSecondary">#A8A0D4</item>
+        <item name="android:windowBackground">#0B0A1E</item>
+        <item name="android:colorBackground">#231A4A</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Look.Jelly" parent="">
+        <item name="ink">#EEF6FF</item>
+        <item name="inkSoft">#93B8E0</item>
+        <item name="accent">#FFB8DE</item>
+        <item name="accentEnd">#8088F0</item>
+        <item name="onAccent">#0B1E44</item>
+        <item name="cardStart">#8C2E66AA</item>
+        <item name="cardEnd">#661C4684</item>
+        <item name="cardLine">#38D6ECFF</item>
+        <item name="chosenStart">#CC3A76BC</item>
+        <item name="chosenEnd">#CC2C5A9C</item>
+        <item name="sheet">#163A70</item>
+        <item name="ground">#071A3A</item>
+        <item name="colorPrimary">#FFB8DE</item>
+        <item name="colorPrimaryDark">#071A3A</item>
+        <item name="colorAccent">#FFB8DE</item>
+        <item name="colorSecondary">#FFB8DE</item>
+        <item name="colorOnPrimary">#0B1E44</item>
+        <item name="colorOnSecondary">#0B1E44</item>
+        <item name="colorSurface">#163A70</item>
+        <item name="colorOnSurface">#EEF6FF</item>
+        <item name="colorControlNormal">#FFB8DE</item>
+        <item name="colorControlActivated">#FFB8DE</item>
+        <item name="android:textColorPrimary">#EEF6FF</item>
+        <item name="android:textColorSecondary">#93B8E0</item>
+        <item name="android:windowBackground">#071A3A</item>
+        <item name="android:colorBackground">#163A70</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginBottom="16dp"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/pack_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/card"
+        android:foreground="@drawable/card_touch"
+        android:gravity="center_vertical"
+        android:padding="14dp"
+        android:stateListAnimator="@animator/press">
+
+        <ImageView
+            android:id="@+id/tray_image"
+            android:layout_width="78dp"
+            android:layout_height="78dp"
+            android:background="@drawable/tile"
+            android:contentDescription="@string/tray_image_content_description" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/pack_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="?attr/ink"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/pack_size"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:textColor="?attr/inkSoft"
+                android:textSize="14sp" />
+
+            <ProgressBar
+                android:id="@+id/pack_meter"
+                style="@style/Meter"
+                android:layout_width="match_parent"
+                android:layout_marginTop="10dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <app.peel.stickers.BottomFadingRecyclerView
+            android:id="@+id/sticker_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingStart="@dimen/preview_side_margin"
+            android:paddingEnd="@dimen/preview_side_margin" />
+
+        <com.facebook.drawee.view.SimpleDraweeView
+            android:id="@+id/sticker_details_expanded_sticker"
+            android:layout_width="128dp"
+            android:layout_height="128dp"
+            android:elevation="16dp"
+            android:scaleType="centerCrop"
+            android:visibility="invisible" />
+
+        <View
+            android:id="@+id/divider"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="invisible" />
+    </FrameLayout>
+
+    <!-- One bright button: whatever makes most sense next for this pack. -->
+    <LinearLayout
+        android:id="@+id/bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="20dp"
+        android:baselineAligned="false">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/main_button"
+            style="@style/AppButton"
+            android:layout_width="0dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/add_button"
+            style="@style/AppButton.Outlined"
+            android:layout_width="58dp"
+            android:layout_marginStart="12dp"
+            android:contentDescription="@string/add_stickers"
+            android:tooltipText="@string/add_stickers"
+            app:icon="@drawable/ic_add_photo" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/edit_button"
+            style="@style/AppButton.Outlined"
+            android:layout_width="58dp"
+            android:layout_marginStart="12dp"
+            android:contentDescription="@string/edit_pack"
+            android:tooltipText="@string/edit_pack"
+            app:icon="@drawable/ic_tune" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pick_bar"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/dialog_sheet"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:visibility="gone">
+
+        <ImageButton
+            android:id="@+id/pick_all"
+            style="@style/EditTool"
+            android:contentDescription="@string/select_all"
+            android:src="@drawable/ic_select_all"
+            android:tooltipText="@string/select_all" />
+
+        <ImageButton
+            android:id="@+id/pick_emoji"
+            style="@style/EditTool"
+            android:contentDescription="@string/choose_emoji"
+            android:src="@drawable/ic_emoji"
+            android:tooltipText="@string/choose_emoji" />
+
+        <ImageButton
+            android:id="@+id/pick_icon"
+            style="@style/EditTool"
+            android:contentDescription="@string/use_as_icon"
+            android:src="@drawable/ic_star"
+            android:tooltipText="@string/use_as_icon" />
+
+        <ImageButton
+            android:id="@+id/pick_move"
+            style="@style/EditTool"
+            android:contentDescription="@string/move"
+            android:src="@drawable/ic_move"
+            android:tooltipText="@string/move" />
+
+        <ImageButton
+            android:id="@+id/pick_delete"
+            style="@style/EditTool"
+            android:contentDescription="@string/delete_stickers"
+            android:src="@drawable/ic_delete"
+            android:tooltipText="@string/delete_stickers" />
+    </LinearLayout>
+</LinearLayout>

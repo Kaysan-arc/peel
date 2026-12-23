@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <com.facebook.drawee.view.SimpleDraweeView
+        android:id="@+id/sticker_preview"
+        android:layout_width="@dimen/sticker_pack_details_image_size"
+        android:layout_height="@dimen/sticker_pack_details_image_size"
+        android:padding="@dimen/sticker_pack_details_image_padding"
+        android:scaleType="centerCrop" />
+
+    <!-- Shown on the top left of stickers that have a sound. -->
+    <ImageView
+        android:id="@+id/sticker_sound_badge"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_gravity="top|start"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_sticker_sound_badge"
+        android:visibility="gone" />
+
+    <!-- Shown while picking stickers to delete. -->
+    <ImageView
+        android:id="@+id/sticker_tick"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="4dp"
+        android:background="@drawable/tick_background"
+        android:contentDescription="@null"
+        android:visibility="gone" />
+</FrameLayout>

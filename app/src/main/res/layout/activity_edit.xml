@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <app.peel.stickers.EditView
+            android:id="@+id/edit_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ProgressBar
+            android:id="@+id/edit_progress"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="?attr/accent" />
+    </FrameLayout>
+
+    <com.google.android.material.slider.RangeSlider
+        android:id="@+id/trim"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:contentDescription="@string/trim"
+        android:visibility="invisible" />
+
+    <LinearLayout
+        android:id="@+id/tools"
+        android:layout_width="match_parent"
+        android:layout_height="56dp">
+
+        <ImageButton
+            android:id="@+id/crop"
+            style="@style/EditTool"
+            android:contentDescription="@string/crop"
+            android:src="@drawable/ic_crop" />
+
+        <ImageButton
+            android:id="@+id/add_text"
+            style="@style/EditTool"
+            android:contentDescription="@string/add_text"
+            android:src="@drawable/ic_text" />
+
+        <ImageButton
+            android:id="@+id/add_emoji"
+            style="@style/EditTool"
+            android:contentDescription="@string/add_emoji"
+            android:src="@drawable/ic_emoji" />
+
+        <ImageButton
+            android:id="@+id/turn"
+            style="@style/EditTool"
+            android:contentDescription="@string/turn"
+            android:src="@drawable/ic_rotate" />
+
+        <ImageButton
+            android:id="@+id/flip"
+            style="@style/EditTool"
+            android:contentDescription="@string/flip"
+            android:src="@drawable/ic_flip" />
+
+        <ImageButton
+            android:id="@+id/clip_sound"
+            style="@style/EditTool"
+            android:contentDescription="@string/sound_on"
+            android:src="@drawable/ic_sound_on" />
+
+        <ImageButton
+            android:id="@+id/leave_out"
+            style="@style/EditTool"
+            android:contentDescription="@string/leave_out"
+            android:src="@drawable/ic_delete" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/crop_tools"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:visibility="gone">
+
+        <ImageButton
+            android:id="@+id/cut_bars"
+            style="@style/EditTool"
+            android:contentDescription="@string/cut_bars"
+            android:src="@drawable/ic_cut_bars" />
+
+        <ImageButton
+            android:id="@+id/square"
+            style="@style/EditTool"
+            android:contentDescription="@string/square"
+            android:src="@drawable/ic_square" />
+
+        <ImageButton
+            android:id="@+id/whole"
+            style="@style/EditTool"
+            android:contentDescription="@string/whole"
+            android:src="@drawable/ic_full" />
+
+        <ImageButton
+            android:id="@+id/crop_done"
+            style="@style/EditTool"
+            android:contentDescription="@string/done"
+            android:src="@drawable/ic_done" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/steps"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="8dp">
+
+        <ImageButton
+            android:id="@+id/previous"
+            style="@style/EditTool"
+            android:contentDescription="@string/previous_clip"
+            android:src="@drawable/ic_previous" />
+
+        <ImageButton
+            android:id="@+id/next"
+            style="@style/EditTool"
+            android:contentDescription="@string/next_clip"
+            android:src="@drawable/ic_next" />
+    </LinearLayout>
+</LinearLayout>
